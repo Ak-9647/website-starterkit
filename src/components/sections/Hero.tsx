@@ -1,12 +1,11 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { ArrowRight, Play } from "lucide-react";
+import { ArrowRight, Play, Sparkles } from "lucide-react";
 import {
     fadeInUp,
     staggerContainer,
     revealText,
-    viewportConfig,
 } from "@/lib/animations";
 
 export default function Hero() {
@@ -20,31 +19,64 @@ export default function Hero() {
     ];
 
     return (
-        <section className="relative min-h-screen flex flex-col justify-center overflow-hidden bg-radial-glow">
-            {/* Gradient Orbs */}
-            <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-primary/20 rounded-full blur-[120px] pointer-events-none" />
-            <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-secondary/10 rounded-full blur-[120px] pointer-events-none" />
+        <section className="relative min-h-screen flex flex-col justify-center overflow-hidden">
+            {/* Premium Background Effects */}
+            <div className="absolute inset-0 bg-radial-glow" />
+
+            {/* Animated Gradient Orbs */}
+            <motion.div
+                className="absolute top-1/4 left-1/4 w-[500px] h-[500px] rounded-full pointer-events-none"
+                style={{
+                    background: "radial-gradient(circle, rgba(255,107,0,0.15) 0%, transparent 70%)",
+                    filter: "blur(60px)",
+                }}
+                animate={{
+                    scale: [1, 1.2, 1],
+                    opacity: [0.5, 0.8, 0.5],
+                }}
+                transition={{
+                    duration: 8,
+                    repeat: Infinity,
+                    ease: "easeInOut",
+                }}
+            />
+            <motion.div
+                className="absolute bottom-1/4 right-1/4 w-[400px] h-[400px] rounded-full pointer-events-none"
+                style={{
+                    background: "radial-gradient(circle, rgba(255,193,7,0.1) 0%, transparent 70%)",
+                    filter: "blur(60px)",
+                }}
+                animate={{
+                    scale: [1.2, 1, 1.2],
+                    opacity: [0.4, 0.7, 0.4],
+                }}
+                transition={{
+                    duration: 10,
+                    repeat: Infinity,
+                    ease: "easeInOut",
+                }}
+            />
 
             {/* Main Content */}
-            <div className="section-container relative z-10 pt-24 pb-12">
+            <div className="section-container relative z-10 pt-28 pb-16">
                 <motion.div
-                    className="text-center max-w-5xl mx-auto"
+                    className="text-center max-w-6xl mx-auto"
                     variants={staggerContainer}
                     initial="initial"
                     animate="animate"
                 >
                     {/* Badge */}
-                    <motion.div variants={fadeInUp} className="mb-8">
-                        <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full glass text-sm text-white/80">
-                            <span className="w-2 h-2 bg-green-400 rounded-full animate-pulse" />
+                    <motion.div variants={fadeInUp} className="mb-10">
+                        <span className="badge">
+                            <Sparkles className="w-4 h-4" />
                             AI-Powered Social Growth Platform
                         </span>
                     </motion.div>
 
-                    {/* Main Heading */}
+                    {/* Main Heading - Ultra Large */}
                     <motion.h1
                         variants={revealText}
-                        className="heading-xl gradient-text text-glow mb-6"
+                        className="heading-xl gradient-text text-glow mb-8"
                     >
                         Luminous
                     </motion.h1>
@@ -52,15 +84,16 @@ export default function Hero() {
                     {/* Subheading */}
                     <motion.p
                         variants={fadeInUp}
-                        className="text-2xl md:text-3xl lg:text-4xl font-medium text-white/90 mb-4"
+                        className="text-2xl md:text-3xl lg:text-4xl xl:text-5xl font-semibold text-white mb-5 tracking-tight"
                     >
-                        Social Growth, <span className="gradient-text">Autopilot Mode</span>
+                        Social Growth,{" "}
+                        <span className="gradient-text">Autopilot Mode</span>
                     </motion.p>
 
                     {/* Description */}
                     <motion.p
                         variants={fadeInUp}
-                        className="text-body max-w-2xl mx-auto mb-10"
+                        className="text-body max-w-2xl mx-auto mb-12 text-lg"
                     >
                         Transform your social media presence with intelligent automation.
                         Let AI handle the growth while you focus on creating amazing content.
@@ -69,25 +102,25 @@ export default function Hero() {
                     {/* CTA Buttons */}
                     <motion.div
                         variants={fadeInUp}
-                        className="flex flex-col sm:flex-row gap-4 justify-center items-center"
+                        className="flex flex-col sm:flex-row gap-5 justify-center items-center"
                     >
                         <motion.a
                             href="#pricing"
-                            className="btn-base btn-primary group"
-                            whileHover={{ scale: 1.02 }}
+                            className="btn-base btn-primary text-base px-8 py-4 group"
+                            whileHover={{ scale: 1.03, y: -2 }}
                             whileTap={{ scale: 0.98 }}
                         >
                             Get Started Free
-                            <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                            <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
                         </motion.a>
 
                         <motion.a
                             href="#features"
-                            className="btn-base btn-secondary group"
+                            className="btn-base btn-secondary text-base px-8 py-4 group"
                             whileHover={{ scale: 1.02 }}
                             whileTap={{ scale: 0.98 }}
                         >
-                            <Play className="w-4 h-4" />
+                            <Play className="w-5 h-5 fill-current" />
                             View Features
                         </motion.a>
                     </motion.div>
@@ -95,38 +128,55 @@ export default function Hero() {
                     {/* Social Proof */}
                     <motion.div
                         variants={fadeInUp}
-                        className="mt-12 flex flex-col sm:flex-row items-center justify-center gap-6 text-sm text-white/60"
+                        className="mt-16 flex flex-col sm:flex-row items-center justify-center gap-8"
                     >
-                        <div className="flex -space-x-2">
-                            {[1, 2, 3, 4, 5].map((i) => (
-                                <div
+                        <div className="flex -space-x-3">
+                            {[
+                                "from-orange-500 to-yellow-400",
+                                "from-pink-500 to-rose-400",
+                                "from-blue-500 to-cyan-400",
+                                "from-green-500 to-emerald-400",
+                                "from-purple-500 to-violet-400",
+                            ].map((gradient, i) => (
+                                <motion.div
                                     key={i}
-                                    className="w-8 h-8 rounded-full bg-gradient-to-br from-orange-400 to-amber-500 border-2 border-black/50 flex items-center justify-center text-xs font-medium text-black"
+                                    className={`w-10 h-10 rounded-full bg-gradient-to-br ${gradient} border-2 border-[#030303] flex items-center justify-center text-sm font-bold text-white shadow-lg`}
+                                    initial={{ opacity: 0, x: -10 }}
+                                    animate={{ opacity: 1, x: 0 }}
+                                    transition={{ delay: 0.8 + i * 0.1 }}
                                 >
-                                    {String.fromCharCode(64 + i)}
-                                </div>
+                                    {String.fromCharCode(65 + i)}
+                                </motion.div>
                             ))}
                         </div>
-                        <span>
-                            Trusted by <strong className="text-white">10,000+</strong> creators
-                            & businesses
-                        </span>
+                        <div className="text-center sm:text-left">
+                            <p className="text-white font-semibold text-lg">
+                                10,000+ <span className="text-white/60 font-normal">creators & businesses</span>
+                            </p>
+                            <div className="flex items-center gap-1 justify-center sm:justify-start mt-1">
+                                {[...Array(5)].map((_, i) => (
+                                    <span key={i} className="text-yellow-400">★</span>
+                                ))}
+                                <span className="text-white/50 text-sm ml-2">4.9/5 rating</span>
+                            </div>
+                        </div>
                     </motion.div>
                 </motion.div>
             </div>
 
-            {/* Scrolling Marquee */}
-            <div className="relative py-8 overflow-hidden border-y border-white/5">
+            {/* Scrolling Marquee - More Premium */}
+            <div className="relative py-10 overflow-hidden border-y border-white/[0.03]">
+                <div className="absolute inset-0 bg-gradient-to-r from-[#030303] via-transparent to-[#030303] z-10 pointer-events-none" />
                 <div className="flex animate-marquee">
                     {[...marqueeItems, ...marqueeItems].map((item, index) => (
                         <div
                             key={index}
-                            className="flex items-center gap-4 px-8 whitespace-nowrap"
+                            className="flex items-center gap-6 px-10 whitespace-nowrap"
                         >
-                            <span className="text-lg font-semibold text-white/20 tracking-widest">
+                            <span className="text-xl font-bold text-white/[0.08] tracking-[0.2em] uppercase">
                                 {item}
                             </span>
-                            <span className="text-orange-500">•</span>
+                            <span className="text-orange-500/50 text-2xl">✦</span>
                         </div>
                     ))}
                 </div>
@@ -134,17 +184,21 @@ export default function Hero() {
 
             {/* Scroll Indicator */}
             <motion.div
-                className="absolute bottom-8 left-1/2 -translate-x-1/2"
+                className="absolute bottom-10 left-1/2 -translate-x-1/2"
                 initial={{ opacity: 0, y: -10 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 1.5, duration: 0.5 }}
+                transition={{ delay: 2, duration: 0.5 }}
             >
                 <motion.div
-                    className="w-6 h-10 rounded-full border-2 border-white/20 flex justify-center pt-2"
-                    animate={{ y: [0, 5, 0] }}
-                    transition={{ duration: 1.5, repeat: Infinity }}
+                    className="w-7 h-12 rounded-full border-2 border-white/10 flex justify-center pt-3"
+                    animate={{ y: [0, 8, 0] }}
+                    transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
                 >
-                    <div className="w-1 h-2 bg-orange-500 rounded-full" />
+                    <motion.div
+                        className="w-1.5 h-3 bg-gradient-to-b from-orange-500 to-yellow-400 rounded-full"
+                        animate={{ opacity: [1, 0.5, 1] }}
+                        transition={{ duration: 2, repeat: Infinity }}
+                    />
                 </motion.div>
             </motion.div>
         </section>
